@@ -1,0 +1,19 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="file-find-sheet" x1="8" y1="7" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9EFF9" />
+      <stop offset="1" stop-color="#C9D6EA" />
+    </linearGradient>
+    <mask id="file-find-hole">
+      <rect width="36" height="36" fill="white" />
+      <circle cx="24" cy="24" r="4.6" fill="black" />
+    </mask>
+  </defs>
+  <g mask="url(#file-find-hole)">
+    <path d="M9 8.2C9 7 9.9 6 11.2 6h9.6L26 11.2v17.6c0 1.2-1 2.2-2.2 2.2H11.2c-1.2 0-2.2-1-2.2-2.2V8.2Z" fill="url(#file-find-sheet)" />
+    <path d="M20.8 6v5.2H26" fill="none" stroke="#9BAFCB" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M12.5 14.5h9M12.5 18.5h6M12.5 26.5h9" stroke="#8FA6C6" stroke-width="1.6" stroke-linecap="round" />
+  </g>
+  <circle cx="24" cy="24" r="5.2" stroke="#4D6BFE" stroke-width="3" />
+  <path d="M27.6 27.6 30.4 30.4" stroke="#4D6BFE" stroke-width="3" stroke-linecap="round" />
+</svg>

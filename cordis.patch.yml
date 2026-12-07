@@ -1,0 +1,3 @@
+- insert:
+    - id: file-find
+      name: 'dsh-plugin-file-find'

@@ -1,0 +1,53 @@
+{
+  "name": "dsh-plugin-file-find",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "DSH plugin (DeepSeek Harness): press Cmd/Ctrl+F while a right-Sidebar document preview has focus to find text in the open file, with match-case and whole-word options and highlighted hits.",
+  "keywords": [
+    "dsh",
+    "deepseek",
+    "deepseek-harness",
+    "harness",
+    "dsh-plugin",
+    "plugin",
+    "find",
+    "find in file",
+    "search",
+    "document preview"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yang726turbo/dsh-plugin-file-find.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

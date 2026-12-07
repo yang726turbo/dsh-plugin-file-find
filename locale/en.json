@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Find in file",
+    "description": "With a file open in the right-Sidebar preview, press Cmd/Ctrl+F inside the preview to open a find box for the current file: it searches the rendered text, supports match-case and whole-word options, highlights every hit, and steps through them with Enter. It searches only the text the preview has rendered, reads no other file, and makes no network calls. Turning the plugin off removes the shortcut and the find box."
+  }
+}
