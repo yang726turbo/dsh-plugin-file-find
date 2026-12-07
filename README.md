@@ -9,6 +9,9 @@ find box appears at the preview content's top-right.
 - `Cmd/Ctrl+F` inside the right Sidebar opens the find box for the previewed
   file; elsewhere the browser's own find keeps working.
 - The preview header gains a small magnifier button that opens the same box.
+- Opening the box always puts the caret in its field; closing it (Esc, the
+  close button, or switching preview) forgets the last query and the two
+  toggles, so the next search starts clean.
 - **Aa** toggles match case, **ab** toggles whole-word matching.
 - Every hit is highlighted; the current hit is emphasised and scrolled into
   view; `Enter` / `Shift+Enter` step forward and backward; the counter shows

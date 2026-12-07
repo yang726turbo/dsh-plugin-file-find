@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-file-find",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "DSH plugin (DeepSeek Harness): press Cmd/Ctrl+F while a right-Sidebar document preview has focus to find text in the open file, with match-case and whole-word options and highlighted hits.",
   "keywords": [

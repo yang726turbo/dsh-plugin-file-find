@@ -202,6 +202,34 @@ window.__ModuleLoader__.load({
       }))
     }
 
+    /**
+     * The find field: focuses itself the moment it mounts, so opening the box
+     * always lands the caret in the field regardless of how the box was opened.
+     * On unmount it hands focus back to the preview pane so Escape leaves the
+     * keyboard where the reader was.
+     */
+    function AutoFocusInput({ value, placeholder, 'aria-label': ariaLabel, onChange, onKeyDown, returnFocusTo }) {
+      const ref = useRef(null)
+      useEffect(() => {
+        const element = ref.current
+        if (element === null) return undefined
+        element.focus()
+        element.select()
+        return () => {
+          // Only move focus if it is still inside the box being torn down.
+          const active = document.activeElement
+          if (active !== null && active.closest('[data-file-find]') !== null && returnFocusTo?.isConnected) {
+            returnFocusTo.focus()
+          }
+        }
+      }, [])
+      return h('input', {
+        ref, type: 'search', className: 'ffx-input', value,
+        placeholder, 'aria-label': ariaLabel, spellCheck: false, autoComplete: 'off',
+        onChange, onKeyDown,
+      })
+    }
+
     /** One small control inside the box. */
     function BoxButton({ label, onClick, pressed, children }) {
       return h('button', {
@@ -239,7 +267,6 @@ window.__ModuleLoader__.load({
      */
     function FindWidget({ t }) {
       const { open, anchor, sequence } = useSyncExternalStore(store.subscribe, store.getSnapshot)
-      const inputRef = useRef(null)
       const [query, setQuery] = useState('')
       const [matchCase, setMatchCase] = useState(false)
       const [matchWord, setMatchWord] = useState(false)
@@ -248,10 +275,24 @@ window.__ModuleLoader__.load({
       const [position, setPosition] = useState(null)
       const [contentVersion, setContentVersion] = useState(0)
 
-      // Focus the field when the box opens or the command asks again.
+      // A closed box forgets the last search: the next open starts with an empty field,
+      // no stale highlights, and the toggles reset.
       useEffect(() => {
-        if (open) inputRef.current?.focus()
-      }, [open, sequence])
+        if (open) return
+        setQuery('')
+        setMatchCase(false)
+        setMatchWord(false)
+        setRanges([])
+        setCurrent(0)
+      }, [open])
+
+      // Re-select the field when the command or the header button fires while the
+      // box is already open; the first open is covered by the field's own mount focus.
+      useEffect(() => {
+        if (!open) return undefined
+        const element = document.activeElement
+        if (element !== null && element.classList.contains('ffx-input')) element.select()
+      }, [sequence])
 
       // Place the box at the preview content's top-right, and follow the frame's width.
       useEffect(() => {
@@ -329,6 +370,7 @@ window.__ModuleLoader__.load({
         })
       }, [ranges.length])
 
+      // The card only mounts once positioned; focus then lands on the now-present field.
       if (!open || position === null) return null
 
       const onKeyDown = (event) => {
@@ -352,10 +394,10 @@ window.__ModuleLoader__.load({
       },
         h('style', null, CSS_TEXT),
         h('div', { className: 'ffx-field' },
-          h('input', {
-            ref: inputRef, type: 'search', className: 'ffx-input', value: query,
+          h(AutoFocusInput, {
+            value: query,
+            returnFocusTo: contentOf(anchor)?.firstElementChild ?? null,
             placeholder: t('find.placeholder'), 'aria-label': t('find.placeholder'),
-            spellCheck: false, autoComplete: 'off',
             onChange: (event) => { setQuery(event.target.value) },
             onKeyDown,
           }),
